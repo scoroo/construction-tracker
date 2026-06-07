@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>منشئي - نظام متابعة البناء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background: linear-gradient(135deg, #1a472a 0%, #0d2818 100%); min-height: 100vh; direction: rtl; padding: 15px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        /* Header */
+        .header { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 20px; margin-bottom: 20px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .header h1 { color: #1a472a; font-size: 24px; margin-bottom: 5px; }
+        .header h1 i { margin-left: 10px; color: #d4af37; }
+        .header p { color: #666; font-size: 12px; }
+        .sync-badge { background: #e8f5e9; display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 11px; margin-top: 10px; }
+        .sync-badge i { margin-left: 5px; color: #4caf50; }
+        
+        /* Stats */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .stat-card { background: white; border-radius: 16px; padding: 15px; text-align: center; border-bottom: 3px solid #d4af37; }
+        .stat-card i { font-size: 28px; color: #1a472a; margin-bottom: 8px; }
+        .stat-card h3 { font-size: 24px; color: #1a472a; }
+        .stat-card p { color: #666; font-size: 11px; }
+        
+        /* Tabs */
+        .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab { background: rgba(255,255,255,0.9); border: none; padding: 12px 20px; border-radius: 12px; font-family: 'Cairo', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.3s; flex: 1; text-align: center; }
+        .tab.active { background: #1a472a; color: white; }
+        .tab i { margin-left: 8px; }
+        
+        /* Panels */
+        .panel { display: none; background: white; border-radius: 20px; padding: 20px; margin-bottom: 20px; }
+        .panel.active { display: block; }
+        
+        /* Buttons */
+        .btn-primary { background: #1a472a; color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; font-family: 'Cairo', sans-serif; }
+        .btn-gold { background: #d4af37; color: #1a472a; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        .btn-danger { background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+        .btn-sm { padding: 5px 10px; font-size: 11px; }
+        
+        /* Forms */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13px; color: #333; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 10px; font-family: 'Cairo', sans-serif; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        /* Lists */
+        .project-card { background: #f8f9fa; border-radius: 12px; padding: 15px; margin-bottom: 12px; border-right: 4px solid #d4af37; }
+        .project-card h4 { color: #1a472a; margin-bottom: 5px; }
+        .project-card p { font-size: 12px; color: #666; margin: 3px 0; }
+        .bill-item, .doc-item { background: #f8f9fa; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .bill-amount { color: #1a472a; font-weight: bold; font-size: 16px; }
+        .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .badge-bill { background: #e3f2fd; color: #1565c0; }
+        .badge-doc { background: #fff3e0; color: #e65100; }
+        .delete-btn { color: #dc3545; cursor: pointer; font-size: 14px; }
+        
+        /* Progress bar */
+        .progress-bar { height: 6px; background: #ddd; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #d4af37; border-radius: 3px; }
+        
+        /* Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: white; border-radius: 20px; padding: 25px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; }
+        .modal-content h3 { color: #1a472a; margin-bottom: 20px; }
+        
+        /* Image Upload */
+        .image-upload-area { border: 2px dashed #ddd; border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; margin-top: 10px; }
+        .image-upload-area i { font-size: 30px; color: #1a472a; }
+        .preview-img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-top: 10px; border: 2px solid #d4af37; }
+        .image-preview { position: relative; display: inline-block; margin-top: 10px; }
+        .remove-preview { position: absolute; top: -5px; right: -5px; background: #dc3545; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 10px; }
+        
+        .footer { text-align: center; font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 20px; }
+        
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; gap: 10px; }
+            .tab { padding: 10px 12px; font-size: 12px; }
+            .bill-item { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-hard-hat"></i> منشئي</h1>
+        <p>نظام متابعة مشاريع البناء والفواتير والمستندات</p>
+        <div class="sync-badge"><i class="fas fa-cloud"></i> حفظ تلقائي في المتصفح</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card"><i class="fas fa-home"></i><h3 id="projectCount">0</h3><p>المشاريع</p></div>
+        <div class="stat-card"><i class="fas fa-file-invoice"></i><h3 id="billCount">0</h3><p>الفواتير</p></div>
+        <div class="stat-card"><i class="fas fa-file-alt"></i><h3 id="docCount">0</h3><p>المستندات</p></div>
+        <div class="stat-card"><i class="fas fa-dollar-sign"></i><h3 id="totalCost">0</h3><p>إجمالي التكلفة</p></div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="showPanel('projects')"><i class="fas fa-home"></i> المشاريع</button>
+        <button class="tab" onclick="showPanel('bills')"><i class="fas fa-file-invoice"></i> الفواتير</button>
+        <button class="tab" onclick="showPanel('documents')"><i class="fas fa-file-alt"></i> المستندات</button>
+        <button class="tab" onclick="showPanel('backup')"><i class="fas fa-database"></i> نسخ احتياطي</button>
+    </div>
+
+    <!-- Projects Panel -->
+    <div id="projectsPanel" class="panel active">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+            <h3><i class="fas fa-list"></i> قائمة المشاريع</h3>
+            <button class="btn-primary" onclick="openProjectModal()"><i class="fas fa-plus"></i> مشروع جديد</button>
+        </div>
+        <div id="projectsList"></div>
+    </div>
+
+    <!-- Bills Panel -->
+    <div id="billsPanel" class="panel">
+        <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+            <select id="billProjectFilter" style="flex:1; padding: 10px; border-radius: 10px; border: 1px solid #ddd;">
+                <option value="all">كل المشاريع</option>
+            </select>
+            <button class="btn-primary" onclick="openBillModal()"><i class="fas fa-plus"></i> فاتورة جديدة</button>
+        </div>
+        <div id="billsList"></div>
+    </div>
+
+    <!-- Documents Panel -->
+    <div id="documentsPanel" class="panel">
+        <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+            <select id="docProjectFilter" style="flex:1; padding: 10px; border-radius: 10px; border: 1px solid #ddd;">
+                <option value="all">كل المشاريع</option>
+            </select>
+            <button class="btn-primary" onclick="openDocumentModal()"><i class="fas fa-plus"></i> مستند جديد</button>
+        </div>
+        <div id="documentsList"></div>
+    </div>
+
+    <!-- Backup Panel -->
+    <div id="backupPanel" class="panel">
+        <h3><i class="fas fa-database"></i> النسخ الاحتياطي</h3>
+        <p style="color: #666; margin-bottom: 15px; font-size: 13px;">استخدم هذه الأدوات لحفظ بياناتك أو استعادتها. يمكنك تصدير البيانات من هذا الجهاز واستيرادها على جهاز آخر.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+            <button class="btn-gold" onclick="exportData()"><i class="fas fa-download"></i> تصدير البيانات (نسخ احتياطي)</button>
+            <button class="btn-primary" onclick="triggerImport()"><i class="fas fa-upload"></i> استيراد بيانات</button>
+            <button class="btn-danger" onclick="clearAllData()"><i class="fas fa-trash"></i> حذف جميع البيانات</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importData(this)">
+        <div style="background: #e8f5e9; padding: 15px; border-radius: 12px;">
+            <p style="font-size: 12px; color: #2e7d32;"><i class="fas fa-info-circle"></i> <strong>للمزامنة بين الأجهزة:</strong></p>
+            <p style="font-size: 11px; color: #555; margin-top: 8px;">1️⃣ من الجهاز الأول: اضغط "تصدير البيانات" واحفظ الملف<br>2️⃣ من الجهاز الثاني: اضغط "استيراد بيانات" واختر الملف<br>3️⃣ جميع بياناتك ستظهر تلقائياً</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <i class="fas fa-save"></i> يتم الحفظ تلقائياً | <i class="fas fa-mobile-alt"></i> أضف إلى الشاشة الرئيسية للاستخدام كتطبيق
+    </div>
+</div>
+
+<!-- Project Modal -->
+<div id="projectModal" class="modal" onclick="closeModal('projectModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3 id="projectModalTitle"><i class="fas fa-home"></i> مشروع جديد</h3>
+        <div class="form-group"><label>اسم المشروع *</label><input type="text" id="projectName" placeholder="مثال: المنزل الرئيسي - فيلا رقم 1"></div>
+        <div class="form-row">
+            <div class="form-group"><label>الميزانية الإجمالية (ريال)</label><input type="number" id="projectBudget" placeholder="0"></div>
+            <div class="form-group"><label>تاريخ البدء</label><input type="date" id="projectStartDate"></div>
+        </div>
+        <div class="form-group"><label>ملاحظات</label><textarea id="projectNotes" rows="2" placeholder="موقع المشروع، تفاصيل إضافية..."></textarea></div>
+        <input type="hidden" id="editProjectId">
+        <button class="btn-primary" onclick="saveProject()" style="width: 100%;"><i class="fas fa-save"></i> حفظ</button>
+        <button class="btn-danger" onclick="closeModal('projectModal')" style="width: 100%; margin-top: 8px;">إلغاء</button>
+    </div>
+</div>
+
+<!-- Bill Modal -->
+<div id="billModal" class="modal" onclick="closeModal('billModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3><i class="fas fa-file-invoice-dollar"></i> فاتورة جديدة</h3>
+        <div class="form-group"><label>المشروع *</label><select id="billProjectId"></select></div>
+        <div class="form-group"><label>عنوان الفاتورة *</label><input type="text" id="billTitle" placeholder="مثال: فاتورة الاسمنت - دفعة أولى"></div>
+        <div class="form-row">
+            <div class="form-group"><label>المبلغ (ريال) *</label><input type="number" id="billAmount" placeholder="0"></div>
+            <div class="form-group"><label>تاريخ الفاتورة</label><input type="date" id="billDate"></div>
+        </div>
+        <div class="form-group"><label>المورد / الجهة</label><input type="text" id="billVendor" placeholder="اسم الشركة أو المقاول"></div>
+        <div class="form-group"><label>صورة الفاتورة / الإيصال</label>
+            <div class="image-upload-area" onclick="document.getElementById('billImageInput').click()">
+                <i class="fas fa-camera"></i>
+                <p style="font-size: 11px; margin-top: 5px;">اضغط لرفع صورة</p>
+            </div>
+            <input type="file" id="billImageInput" accept="image/*" style="display: none;" onchange="previewBillImage(this)">
+            <div id="billPreview"></div>
+        </div>
+        <input type="hidden" id="editBillId">
+        <button class="btn-primary" onclick="saveBill()" style="width: 100%;"><i class="fas fa-save"></i> حفظ الفاتورة</button>
+        <button class="btn-danger" onclick="closeModal('billModal')" style="width: 100%; margin-top: 8px;">إلغاء</button>
+    </div>
+</div>
+
+<!-- Document Modal -->
+<div id="documentModal" class="modal" onclick="closeModal('documentModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3><i class="fas fa-file-alt"></i> مستند جديد (مخطط، رخصة، عقد)</h3>
+        <div class="form-group"><label>المشروع *</label><select id="docProjectId"></select></div>
+        <div class="form-group"><label>عنوان المستند *</label><input type="text" id="docTitle" placeholder="مثال: مخطط الكهرباء - رخصة البناء - عقد المقاول"></div>
+        <div class="form-group"><label>نوع المستند</label>
+            <select id="docType">
+                <option value="مخطط">📐 مخطط</option>
+                <option value="رخصة">📜 رخصة بناء</option>
+                <option value="عقد">📄 عقد</option>
+                <option value="تصريح">✅ تصريح</option>
+                <option value="أخرى">📎 أخرى</option>
+            </select>
+        </div>
+        <div class="form-group"><label>تاريخ المستند</label><input type="date" id="docDate"></div>
+        <div class="form-group"><label>صورة المستند</label>
+            <div class="image-upload-area" onclick="document.getElementById('docImageInput').click()">
+                <i class="fas fa-camera"></i>
+                <p style="font-size: 11px; margin-top: 5px;">اضغط لرفع صورة</p>
+            </div>
+            <input type="file" id="docImageInput" accept="image/*" style="display: none;" onchange="previewDocImage(this)">
+            <div id="docPreview"></div>
+        </div>
+        <input type="hidden" id="editDocId">
+        <button class="btn-primary" onclick="saveDocument()" style="width: 100%;"><i class="fas fa-save"></i> حفظ المستند</button>
+        <button class="btn-danger" onclick="closeModal('documentModal')" style="width: 100%; margin-top: 8px;">إلغاء</button>
+    </div>
+</div>
+
+<!-- Image Viewer Modal -->
+<div id="imageViewModal" class="modal" onclick="closeModal('imageViewModal')">
+    <div class="modal-content" style="text-align: center;" onclick="event.stopPropagation()">
+        <img id="fullImageView" src="" style="max-width: 100%; max-height: 60vh; border-radius: 10px;">
+        <button class="btn-primary" onclick="closeModal('imageViewModal')" style="margin-top: 15px; width: 100%;">إغلاق</button>
+    </div>
+</div>
+
+<script>
+    // Data storage
+    let projects = [];
+    let bills = [];
+    let documents = [];
+    
+    // Temp image storage
+    let currentBillImage = null;
+    let currentDocImage = null;
+    
+    // Load data from localStorage
+    function loadData() {
+        try {
+            const savedProjects = localStorage.getItem('construction_projects');
+            const savedBills = localStorage.getItem('construction_bills');
+            const savedDocs = localStorage.getItem('construction_documents');
+            
+            if (savedProjects) projects = JSON.parse(savedProjects);
+            if (savedBills) bills = JSON.parse(savedBills);
+            if (savedDocs) documents = JSON.parse(savedDocs);
+        } catch(e) {
+            console.log('Error loading data:', e);
+        }
+        refreshAll();
+    }
+    
+    // Save all data
+    function saveToLocal() {
+        localStorage.setItem('construction_projects', JSON.stringify(projects));
+        localStorage.setItem('construction_bills', JSON.stringify(bills));
+        localStorage.setItem('construction_documents', JSON.stringify(documents));
+        refreshAll();
+        
+        // Show save indicator
+        const badge = document.querySelector('.sync-badge');
+        badge.innerHTML = '<i class="fas fa-check-circle"></i> تم الحفظ';
+        setTimeout(() => {
+            badge.innerHTML = '<i class="fas fa-cloud"></i> حفظ تلقائي في المتصفح';
+        }, 1500);
+    }
+    
+    // Refresh all UI
+    function refreshAll() {
+        updateStats();
+        renderProjects();
+        renderBills();
+        renderDocuments();
+        updateSelectors();
+    }
+    
+    function updateStats() {
+        document.getElementById('projectCount').textContent = projects.length;
+        document.getElementById('billCount').textContent = bills.length;
+        document.getElementById('docCount').textContent = documents.length;
+        const totalCost = bills.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+        document.getElementById('totalCost').textContent = totalCost.toLocaleString();
+    }
+    
+    function updateSelectors() {
+        let options = '<option value="all">كل المشاريع</option>';
+        options += projects.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+        document.getElementById('billProjectFilter').innerHTML = options;
+        document.getElementById('docProjectFilter').innerHTML = options;
+        
+        let projectOptions = '<option value="">اختر المشروع</option>';
+        projectOptions += projects.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+        document.getElementById('billProjectId').innerHTML = projectOptions;
+        document.getElementById('docProjectId').innerHTML = projectOptions;
+        
+        document.getElementById('billProjectFilter').onchange = () => renderBills();
+        document.getElementById('docProjectFilter').onchange = () => renderDocuments();
+    }
+    
+    function renderProjects() {
+        const container = document.getElementById('projectsList');
+        if (projects.length === 0) {
+            container.innerHTML = '<div style="text-align: center; padding: 40px; background: #f9f9f9; border-radius: 12px;"><i class="fas fa-home fa-3x" style="color: #ddd;"></i><p style="margin-top: 10px;">لا توجد مشاريع. اضف مشروع جديد!</p></div>';
+            return;
+        }
+        
+        container.innerHTML = projects.map(p => {
+            const projectBills = bills.filter(b => b.projectId === p.id);
+            const spent = projectBills.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+            const budget = Number(p.budget) || 0;
+            const percent = budget > 0 ? (spent / budget) * 100 : 0;
+            
+            return `
+                <div class="project-card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h4><i class="fas fa-home"></i> ${escapeHtml(p.name)}</h4>
+                            <p><i class="fas fa-calendar"></i> بدأ: ${p.startDate || 'غير محدد'} | <i class="fas fa-dollar-sign"></i> الميزانية: ${budget.toLocaleString()} ريال</p>
+                            <p><i class="fas fa-chart-line"></i> المصروف: ${spent.toLocaleString()} ريال (${percent.toFixed(1)}%)</p>
+                            ${p.notes ? `<p><i class="fas fa-comment"></i> ${escapeHtml(p.notes)}</p>` : ''}
+                            <div class="progress-bar"><div class="progress-fill" style="width: ${Math.min(percent, 100)}%"></div></div>
+                        </div>
+                        <button class="btn-danger btn-sm" onclick="deleteProject('${p.id}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    function renderBills() {
+        const selected = document.getElementById('billProjectFilter').value;
+        let filtered = (selected === 'all') ? bills : bills.filter(b => b.projectId === selected);
+        const container = document.getElementById('billsList');
+        
+        if (filtered.length === 0) {
+            container.innerHTML = '<div style="text-align: center; padding: 30px; color: #999;">لا توجد فواتير</div>';
+            return;
+        }
+        
+        container.innerHTML = filtered.map(b => {
+            const project = projects.find(p => p.id === b.projectId);
+            return `
+                <div class="bill-item">
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                            <strong>${escapeHtml(b.title)}</strong>
+                            <span class="bill-amount">${Number(b.amount).toLocaleString()} ريال</span>
+                        </div>
+                        <div style="font-size: 11px; color: #666; margin-top: 5px;">
+                            <i class="fas fa-building"></i> ${project ? escapeHtml(project.name) : '-'}
+                            ${b.vendor ? ` | <i class="fas fa-truck"></i> ${escapeHtml(b.vendor)}` : ''}
+                            ${b.date ? ` | <i class="fas fa-calendar"></i> ${b.date}` : ''}
+                        </div>
+                    </div>
+                    <div>
+                        ${b.image ? `<i class="fas fa-image" style="color: #1a472a; margin-left: 10px; cursor: pointer;" onclick="viewImage('${b.image}')"></i>` : ''}
+                        <i class="fas fa-trash delete-btn" onclick="deleteBill('${b.id}')"></i>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    function renderDocuments() {
+        const selected = document.getElementById('docProjectFilter').value;
+        let filtered = (selected === 'all') ? documents : documents.filter(d => d.projectId === selected);
+        const container = document.getElementById('documentsList');
+        
+        if (filtered.length === 0) {
+            container.innerHTML = '<div style="text-align: center; padding: 30px; color: #999;">لا توجد مستندات</div>';
+            return;
+        }
+        
+        container.innerHTML = filtered.map(d => {
+            const project = projects.find(p => p.id === d.projectId);
+            return `
+                <div class="bill-item">
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                            <strong>${escapeHtml(d.title)}</strong>
+                            <span class="badge badge-doc">${escapeHtml(d.docType || 'مستند')}</span>
+                        </div>
+                        <div style="font-size: 11px; color: #666; margin-top: 5px;">
+                            <i class="fas fa-building"></i> ${project ? escapeHtml(project.name) : '-'}
+                            ${d.date ? ` | <i class="fas fa-calendar"></i> ${d.date}` : ''}
+                        </div>
+                    </div>
+                    <div>
+                        ${d.image ? `<i class="fas fa-image" style="color: #1a472a; margin-left: 10px; cursor: pointer;" onclick="viewImage('${d.image}')"></i>` : ''}
+                        <i class="fas fa-trash delete-btn" onclick="deleteDocument('${d.id}')"></i>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    // Project CRUD
+    function openProjectModal(projectId = null) {
+        document.getElementById('projectModalTitle').innerHTML = projectId ? '<i class="fas fa-edit"></i> تعديل مشروع' : '<i class="fas fa-home"></i> مشروع جديد';
+        document.getElementById('projectName').value = '';
+        document.getElementById('projectBudget').value = '';
+        document.getElementById('projectStartDate').value = '';
+        document.getElementById('projectNotes').value = '';
+        document.getElementById('editProjectId').value = '';
+        
+        if (projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (project) {
+                document.getElementById('projectName').value = project.name;
+                document.getElementById('projectBudget').value = project.budget || '';
+                document.getElementById('projectStartDate').value = project.startDate || '';
+                document.getElementById('projectNotes').value = project.notes || '';
+                document.getElementById('editProjectId').value = projectId;
+            }
+        }
+        document.getElementById('projectModal').style.display = 'flex';
+    }
+    
+    function saveProject() {
+        const name = document.getElementById('projectName').value.trim();
+        if (!name) { alert('الرجاء إدخال اسم المشروع'); return; }
+        
+        const editId = document.getElementById('editProjectId').value;
+        const projectData = {
+            id: editId || Date.now().toString(),
+            name: name,
+            budget: document.getElementById('projectBudget').value,
+            startDate: document.getElementById('projectStartDate').value,
+            notes: document.getElementById('projectNotes').value
+        };
+        
+        if (editId) {
+            const index = projects.findIndex(p => p.id === editId);
+            if (index !== -1) projects[index] = projectData;
+        } else {
+            projects.push(projectData);
+        }
+        saveToLocal();
+        closeModal('projectModal');
+    }
+    
+    function deleteProject(id) {
+        if (confirm('⚠️ هل أنت متأكد من حذف هذا المشروع؟ سيتم حذف جميع الفواتير والمستندات المرتبطة به.')) {
+            projects = projects.filter(p => p.id !== id);
+            bills = bills.filter(b => b.projectId !== id);
+            documents = documents.filter(d => d.projectId !== id);
+            saveToLocal();
+        }
+    }
+    
+    // Bill CRUD
+    function openBillModal(billId = null) {
+        document.getElementById('billTitle').value = '';
+        document.getElementById('billAmount').value = '';
+        document.getElementById('billDate').value = '';
+        document.getElementById('billVendor').value = '';
+        document.getElementById('billPreview').innerHTML = '';
+        currentBillImage = null;
+        document.getElementById('editBillId').value = '';
+        if (projects.length > 0) document.getElementById('billProjectId').value = projects[0].id;
+        
+        if (billId) {
+            const bill = bills.find(b => b.id === billId);
+            if (bill) {
+                document.getElementById('billTitle').value = bill.title;
+                document.getElementById('billAmount').value = bill.amount;
+                document.getElementById('billDate').value = bill.date || '';
+                document.getElementById('billVendor').value = bill.vendor || '';
+                document.getElementById('billProjectId').value = bill.projectId;
+                if (bill.image) {
+                    currentBillImage = bill.image;
+                    document.getElementById('billPreview').innerHTML = `<div class="image-preview"><img src="${bill.image}" class="preview-img"><div class="remove-preview" onclick="clearBillImage()">×</div></div>`;
+                }
+                document.getElementById('editBillId').value = billId;
+            }
+        }
+        document.getElementById('billModal').style.display = 'flex';
+    }
+    
+    function saveBill() {
+        const title = document.getElementById('billTitle').value.trim();
+        const amount = document.getElementById('billAmount').value;
+        const projectId = document.getElementById('billProjectId').value;
+        
+        if (!title) { alert('الرجاء إدخال عنوان الفاتورة'); return; }
+        if (!amount || amount <= 0) { alert('الرجاء إدخال مبلغ صحيح'); return; }
+        if (!projectId) { alert('الرجاء اختيار المشروع'); return; }
+        
+        const editId = document.getElementById('editBillId').value;
+        const billData = {
+            id: editId || Date.now().toString(),
+            projectId: projectId,
+            title: title,
+            amount: amount,
+            date: document.getElementById('billDate').value,
+            vendor: document.getElementById('billVendor').value,
+            image: currentBillImage
+        };
+        
+        if (editId) {
+            const index = bills.findIndex(b => b.id === editId);
+            if (index !== -1) bills[index] = billData;
+        } else {
+            bills.push(billData);
+        }
+        saveToLocal();
+        closeModal('billModal');
+        clearBillImage();
+    }
+    
+    function deleteBill(id) {
+        if (confirm('هل أنت متأكد من حذف هذه الفاتورة؟')) {
+            bills = bills.filter(b => b.id !== id);
+            saveToLocal();
+        }
+    }
+    
+    // Document CRUD
+    function openDocumentModal(docId = null) {
+        document.getElementById('docTitle').value = '';
+        document.getElementById('docType').value = 'مخطط';
+        document.getElementById('docDate').value = '';
+        document.getElementById('docPreview').innerHTML = '';
+        currentDocImage = null;
+        document.getElementById('editDocId').value = '';
+        if (projects.length > 0) document.getElementById('docProjectId').value = projects[0].id;
+        
+        if (docId) {
+            const doc = documents.find(d => d.id === docId);
+            if (doc) {
+                document.getElementById('docTitle').value = doc.title;
+                document.getElementById('docType').value = doc.docType || 'مخطط';
+                document.getElementById('docDate').value = doc.date || '';
+                document.getElementById('docProjectId').value = doc.projectId;
+                if (doc.image) {
+                    currentDocImage = doc.image;
+                    document.getElementById('docPreview').innerHTML = `<div class="image-preview"><img src="${doc.image}" class="preview-img"><div class="remove-preview" onclick="clearDocImage()">×</div></div>`;
+                }
+                document.getElementById('editDocId').value = docId;
+            }
+        }
+        document.getElementById('documentModal').style.display = 'flex';
+    }
+    
+    function saveDocument() {
+        const title = document.getElementById('docTitle').value.trim();
+        const projectId = document.getElementById('docProjectId').value;
+        
+        if (!title) { alert('الرجاء إدخال عنوان المستند'); return; }
+        if (!projectId) { alert('الرجاء اختيار المشروع'); return; }
+        
+        const editId = document.getElementById('editDocId').value;
+        const docData = {
+            id: editId || Date.now().toString(),
+            projectId: projectId,
+            title: title,
+            docType: document.getElementById('docType').value,
+            date: document.getElementById('docDate').value,
+            image: currentDocImage
+        };
+        
+        if (editId) {
+            const index = documents.findIndex(d => d.id === editId);
+            if (index !== -1) documents[index] = docData;
+        } else {
+            documents.push(docData);
+        }
+        saveToLocal();
+        closeModal('documentModal');
+        clearDocImage();
+    }
+    
+    function deleteDocument(id) {
+        if (confirm('هل أنت متأكد من حذف هذا المستند؟')) {
+            documents = documents.filter(d => d.id !== id);
+            saveToLocal();
+        }
+    }
+    
+    // Image handling
+    function previewBillImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentBillImage = e.target.result;
+                document.getElementById('billPreview').innerHTML = `<div class="image-preview"><img src="${e.target.result}" class="preview-img"><div class="remove-preview" onclick="clearBillImage()">×</div></div>`;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    
+    function previewDocImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentDocImage = e.target.result;
+                document.getElementById('docPreview').innerHTML = `<div class="image-preview"><img src="${e.target.result}" class="preview-img"><div class="remove-preview" onclick="clearDocImage()">×</div></div>`;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    
+    function clearBillImage() {
+        currentBillImage = null;
+        document.getElementById('billPreview').innerHTML = '';
+        document.getElementById('billImageInput').value = '';
+    }
+    
+    function clearDocImage() {
+        currentDocImage = null;
+        document.getElementById('docPreview').innerHTML = '';
+        document.getElementById('docImageInput').value = '';
+    }
+    
+    function viewImage(imageSrc) {
+        document.getElementById('fullImageView').src = imageSrc;
+        document.getElementById('imageViewModal').style.display = 'flex';
+    }
+    
+    // Backup functions
+    function exportData() {
+        const data = {
+            projects: projects,
+            bills: bills,
+            documents: documents,
+            exportDate: new Date().toISOString(),
+            version: '1.0'
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `منشئي_نسخه_احتياطيه_${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.json`;
+        link.click();
+        alert('✅ تم تصدير البيانات بنجاح! احفظ الملف في مكان آمن.');
+    }
+    
+    function triggerImport() {
+        document.getElementById('importFileInput').click();
+    }
+    
+    function importData(input) {
+        const file = input.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (data.projects) projects = data.projects;
+                if (data.bills) bills = data.bills;
+                if (data.documents) documents = data.documents;
+                saveToLocal();
+                alert('✅ تم استيراد البيانات بنجاح!');
+            } catch (err) {
+                alert('❌ خطأ: الملف غير صالح. تأكد من اختيار ملف النسخ الاحتياطي الصحيح.');
+            }
+        };
+        reader.readAsText(file);
+        input.value = '';
+    }
+    
+    function clearAllData() {
+        if (confirm('⚠️ تحذير نهائي: سيتم حذف جميع المشاريع والفواتير والمستندات نهائياً! لا يمكن التراجع.\n\nهل أنت متأكد؟')) {
+            projects = [];
+            bills = [];
+            documents = [];
+            saveToLocal();
+            alert('تم حذف جميع البيانات');
+        }
+    }
+    
+    // UI Helpers
+    function showPanel(panelName) {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(panelName + 'Panel').classList.add('active');
+        event.target.classList.add('active');
+    }
+    
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+    }
+    
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    // Initialize
+    loadData();
+    
+    // Make functions global for onclick
+    window.showPanel = showPanel;
+    window.openProjectModal = openProjectModal;
+    window.openBillModal = openBillModal;
+    window.openDocumentModal = openDocumentModal;
+    window.saveProject = saveProject;
+    window.saveBill = saveBill;
+    window.saveDocument = saveDocument;
+    window.deleteProject = deleteProject;
+    window.deleteBill = deleteBill;
+    window.deleteDocument = deleteDocument;
+    window.closeModal = closeModal;
+    window.viewImage = viewImage;
+    window.exportData = exportData;
+    window.triggerImport = triggerImport;
+    window.importData = importData;
+    window.clearAllData = clearAllData;
+    window.previewBillImage = previewBillImage;
+    window.previewDocImage = previewDocImage;
+    window.clearBillImage = clearBillImage;
+    window.clearDocImage = clearDocImage;
+</script>
+</body>
+</html>

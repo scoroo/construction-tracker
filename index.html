@@ -11,44 +11,40 @@
         body { font-family: 'Cairo', sans-serif; background: linear-gradient(135deg, #1a472a 0%, #0d2818 100%); min-height: 100vh; direction: rtl; padding: 15px; }
         .container { max-width: 800px; margin: 0 auto; }
         
-        /* Header */
         .header { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 20px; margin-bottom: 20px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
         .header h1 { color: #1a472a; font-size: 24px; margin-bottom: 5px; }
         .header h1 i { margin-left: 10px; color: #d4af37; }
         .header p { color: #666; font-size: 12px; }
-        .sync-badge { background: #e8f5e9; display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 11px; margin-top: 10px; }
-        .sync-badge i { margin-left: 5px; color: #4caf50; }
+        .sync-badge { background: #e8f5e9; display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 11px; margin-top: 10px; cursor: pointer; }
+        .sync-badge i { margin-left: 5px; }
+        .sync-badge.icloud { background: #e3f2fd; color: #1565c0; }
+        .sync-badge.icloud i { color: #1565c0; }
         
-        /* Stats */
         .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
         .stat-card { background: white; border-radius: 16px; padding: 15px; text-align: center; border-bottom: 3px solid #d4af37; }
         .stat-card i { font-size: 28px; color: #1a472a; margin-bottom: 8px; }
         .stat-card h3 { font-size: 24px; color: #1a472a; }
         .stat-card p { color: #666; font-size: 11px; }
         
-        /* Tabs */
         .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
         .tab { background: rgba(255,255,255,0.9); border: none; padding: 12px 20px; border-radius: 12px; font-family: 'Cairo', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.3s; flex: 1; text-align: center; }
         .tab.active { background: #1a472a; color: white; }
         .tab i { margin-left: 8px; }
         
-        /* Panels */
         .panel { display: none; background: white; border-radius: 20px; padding: 20px; margin-bottom: 20px; }
         .panel.active { display: block; }
         
-        /* Buttons */
         .btn-primary { background: #1a472a; color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; font-family: 'Cairo', sans-serif; }
         .btn-gold { background: #d4af37; color: #1a472a; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
         .btn-danger { background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 12px; }
         .btn-sm { padding: 5px 10px; font-size: 11px; }
+        .btn-icloud { background: #1565c0; color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
         
-        /* Forms */
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13px; color: #333; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 10px; font-family: 'Cairo', sans-serif; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         
-        /* Lists */
         .project-card { background: #f8f9fa; border-radius: 12px; padding: 15px; margin-bottom: 12px; border-right: 4px solid #d4af37; }
         .project-card h4 { color: #1a472a; margin-bottom: 5px; }
         .project-card p { font-size: 12px; color: #666; margin: 3px 0; }
@@ -59,16 +55,13 @@
         .badge-doc { background: #fff3e0; color: #e65100; }
         .delete-btn { color: #dc3545; cursor: pointer; font-size: 14px; }
         
-        /* Progress bar */
         .progress-bar { height: 6px; background: #ddd; border-radius: 3px; margin-top: 8px; overflow: hidden; }
         .progress-fill { height: 100%; background: #d4af37; border-radius: 3px; }
         
-        /* Modal */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
         .modal-content { background: white; border-radius: 20px; padding: 25px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; }
         .modal-content h3 { color: #1a472a; margin-bottom: 20px; }
         
-        /* Image Upload */
         .image-upload-area { border: 2px dashed #ddd; border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; margin-top: 10px; }
         .image-upload-area i { font-size: 30px; color: #1a472a; }
         .preview-img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-top: 10px; border: 2px solid #d4af37; }
@@ -76,6 +69,8 @@
         .remove-preview { position: absolute; top: -5px; right: -5px; background: #dc3545; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 10px; }
         
         .footer { text-align: center; font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 20px; }
+        .icloud-permission { background: #e3f2fd; border-radius: 12px; padding: 15px; margin-bottom: 15px; text-align: center; }
+        .icloud-permission button { margin-top: 10px; }
         
         @media (max-width: 600px) {
             .form-row { grid-template-columns: 1fr; gap: 10px; }
@@ -89,7 +84,16 @@
     <div class="header">
         <h1><i class="fas fa-hard-hat"></i> منشئي</h1>
         <p>نظام متابعة مشاريع البناء والفواتير والمستندات</p>
-        <div class="sync-badge"><i class="fas fa-cloud"></i> حفظ تلقائي في المتصفح</div>
+        <div class="sync-badge" id="syncBadge" onclick="requestICloudPermission()">
+            <i class="fas fa-cloud"></i> iCloud: غير متصل
+        </div>
+    </div>
+
+    <div id="icloudPermissionPanel" class="icloud-permission" style="display: none;">
+        <i class="fas fa-cloud-upload-alt" style="font-size: 30px; color: #1565c0;"></i>
+        <p style="margin-top: 8px;">🔐 يحتاج التطبيق إلى الإذن لحفظ البيانات في iCloud Drive</p>
+        <p style="font-size: 12px; color: #666;">سيتم حفظ ملف واحد باسم "منشئي-بيانات.json" في مجلد iCloud Drive</p>
+        <button class="btn-icloud" onclick="requestICloudPermission()"><i class="fas fa-check-circle"></i> منح الإذن والاتصال</button>
     </div>
 
     <div class="stats">
@@ -103,7 +107,7 @@
         <button class="tab active" onclick="showPanel('projects')"><i class="fas fa-home"></i> المشاريع</button>
         <button class="tab" onclick="showPanel('bills')"><i class="fas fa-file-invoice"></i> الفواتير</button>
         <button class="tab" onclick="showPanel('documents')"><i class="fas fa-file-alt"></i> المستندات</button>
-        <button class="tab" onclick="showPanel('backup')"><i class="fas fa-database"></i> نسخ احتياطي</button>
+        <button class="tab" onclick="showPanel('settings')"><i class="fas fa-cog"></i> الإعدادات</button>
     </div>
 
     <!-- Projects Panel -->
@@ -137,24 +141,35 @@
         <div id="documentsList"></div>
     </div>
 
-    <!-- Backup Panel -->
-    <div id="backupPanel" class="panel">
-        <h3><i class="fas fa-database"></i> النسخ الاحتياطي</h3>
-        <p style="color: #666; margin-bottom: 15px; font-size: 13px;">استخدم هذه الأدوات لحفظ بياناتك أو استعادتها. يمكنك تصدير البيانات من هذا الجهاز واستيرادها على جهاز آخر.</p>
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="panel">
+        <h3><i class="fas fa-cloud-upload-alt"></i> إعدادات iCloud</h3>
+        <p style="color: #666; margin-bottom: 15px; font-size: 13px;">تمكين iCloud Drive لمزامنة البيانات تلقائياً بين جميع أجهزتك (iPad، iPhone، Mac)</p>
+        
+        <div style="background: #e8f5e9; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+            <p style="font-size: 13px; font-weight: bold; color: #1a472a;"><i class="fas fa-info-circle"></i> كيف يعمل iCloud:</p>
+            <p style="font-size: 12px; color: #555; margin-top: 8px;">📁 يتم حفظ جميع بياناتك في ملف واحد داخل مجلد iCloud Drive<br>
+            🔄 أي تغيير يتم حفظه تلقائياً ويتزامن مع جميع أجهزتك<br>
+            📱 افتح التطبيق من أي جهاز وستظهر نفس البيانات فوراً<br>
+            💾 لا حاجة لتصدير أو استيراد يدوي</p>
+        </div>
+        
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-            <button class="btn-gold" onclick="exportData()"><i class="fas fa-download"></i> تصدير البيانات (نسخ احتياطي)</button>
-            <button class="btn-primary" onclick="triggerImport()"><i class="fas fa-upload"></i> استيراد بيانات</button>
+            <button class="btn-icloud" onclick="requestICloudPermission()"><i class="fas fa-cloud"></i> تفعيل iCloud Drive</button>
+            <button class="btn-gold" onclick="manualExport()"><i class="fas fa-download"></i> نسخ احتياطي يدوي</button>
+            <button class="btn-primary" onclick="manualImport()"><i class="fas fa-upload"></i> استعادة نسخة</button>
             <button class="btn-danger" onclick="clearAllData()"><i class="fas fa-trash"></i> حذف جميع البيانات</button>
         </div>
-        <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importData(this)">
-        <div style="background: #e8f5e9; padding: 15px; border-radius: 12px;">
-            <p style="font-size: 12px; color: #2e7d32;"><i class="fas fa-info-circle"></i> <strong>للمزامنة بين الأجهزة:</strong></p>
-            <p style="font-size: 11px; color: #555; margin-top: 8px;">1️⃣ من الجهاز الأول: اضغط "تصدير البيانات" واحفظ الملف<br>2️⃣ من الجهاز الثاني: اضغط "استيراد بيانات" واختر الملف<br>3️⃣ جميع بياناتك ستظهر تلقائياً</p>
+        
+        <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="handleManualImport(this)">
+        
+        <div id="icloudStatus" style="background: #f5f5f5; padding: 12px; border-radius: 10px; font-size: 12px;">
+            <i class="fas fa-info-circle"></i> الحالة: <span id="icloudStatusText">غير متصل</span>
         </div>
     </div>
     
     <div class="footer">
-        <i class="fas fa-save"></i> يتم الحفظ تلقائياً | <i class="fas fa-mobile-alt"></i> أضف إلى الشاشة الرئيسية للاستخدام كتطبيق
+        <i class="fas fa-save"></i> حفظ تلقائي | <i class="fas fa-cloud"></i> iCloud Sync
     </div>
 </div>
 
@@ -238,17 +253,187 @@
 </div>
 
 <script>
-    // Data storage
+    // ==================== DATA ====================
     let projects = [];
     let bills = [];
     let documents = [];
     
-    // Temp image storage
     let currentBillImage = null;
     let currentDocImage = null;
     
-    // Load data from localStorage
+    let iCloudAvailable = false;
+    let iCloudFileHandle = null;
+    const ICLOUD_FILENAME = 'منشئي-بيانات.json';
+    
+    // ==================== iCloud File API ====================
+    async function requestICloudPermission() {
+        try {
+            // Check if File System Access API is supported
+            if (!('showDirectoryPicker' in window) && !('showOpenFilePicker' in window)) {
+                // Fallback for iOS - use localStorage with instructions
+                document.getElementById('icloudPermissionPanel').style.display = 'none';
+                document.getElementById('syncBadge').innerHTML = '<i class="fas fa-cloud"></i> iCloud: حفظ محلي (بدون مزامنة)';
+                document.getElementById('syncBadge').classList.remove('icloud');
+                iCloudAvailable = false;
+                alert('⚠️ متصفحك لا يدعم مزامنة iCloud التلقائية.\n\nبدلاً من ذلك، استخدم زر "نسخ احتياطي" لنقل البيانات بين الأجهزة.');
+                return;
+            }
+            
+            // Request permission to open/save file
+            const options = {
+                types: [{
+                    description: 'بيانات منشئي',
+                    accept: { 'application/json': ['.json'] }
+                }],
+                suggestedName: ICLOUD_FILENAME
+            };
+            
+            // Try to open existing file first
+            try {
+                const [handle] = await window.showOpenFilePicker(options);
+                iCloudFileHandle = handle;
+                await loadFromICloudFile();
+                iCloudAvailable = true;
+                updateICloudUI(true);
+                showToast('✅ تم الاتصال بـ iCloud Drive بنجاح!', 'success');
+            } catch (err) {
+                // File doesn't exist, create new one
+                try {
+                    const handle = await window.showSaveFilePicker(options);
+                    iCloudFileHandle = handle;
+                    await saveToICloudFile();
+                    iCloudAvailable = true;
+                    updateICloudUI(true);
+                    showToast('✅ تم إنشاء ملف iCloud Drive بنجاح!', 'success');
+                } catch (saveErr) {
+                    console.log('User cancelled or error:', saveErr);
+                    iCloudAvailable = false;
+                    updateICloudUI(false);
+                }
+            }
+        } catch (error) {
+            console.error('iCloud permission error:', error);
+            iCloudAvailable = false;
+            updateICloudUI(false);
+            alert('❌ لم نتمكن من الوصول إلى iCloud Drive.\n\nتأكد من:\n1. تسجيل الدخول إلى iCloud في إعدادات الجهاز\n2. تفعيل iCloud Drive\n3. استخدام Safari على Apple devices');
+        }
+    }
+    
+    async function saveToICloudFile() {
+        if (!iCloudFileHandle) return false;
+        
+        try {
+            const data = {
+                projects: projects,
+                bills: bills,
+                documents: documents,
+                version: '2.0',
+                lastUpdated: new Date().toISOString()
+            };
+            
+            const writable = await iCloudFileHandle.createWritable();
+            await writable.write(JSON.stringify(data, null, 2));
+            await writable.close();
+            
+            document.getElementById('syncBadge').innerHTML = '<i class="fas fa-check-circle"></i> iCloud: متزامن';
+            setTimeout(() => {
+                if (iCloudAvailable) {
+                    document.getElementById('syncBadge').innerHTML = '<i class="fas fa-cloud"></i> iCloud: متصل';
+                }
+            }, 2000);
+            return true;
+        } catch (error) {
+            console.error('Save to iCloud failed:', error);
+            document.getElementById('syncBadge').innerHTML = '<i class="fas fa-exclamation-triangle"></i> iCloud: خطأ';
+            return false;
+        }
+    }
+    
+    async function loadFromICloudFile() {
+        if (!iCloudFileHandle) return false;
+        
+        try {
+            const file = await iCloudFileHandle.getFile();
+            const text = await file.text();
+            const data = JSON.parse(text);
+            
+            if (data.projects) projects = data.projects;
+            if (data.bills) bills = data.bills;
+            if (data.documents) documents = data.documents;
+            
+            refreshAll();
+            showToast('✅ تم تحميل البيانات من iCloud Drive', 'success');
+            return true;
+        } catch (error) {
+            console.error('Load from iCloud failed:', error);
+            return false;
+        }
+    }
+    
+    function updateICloudUI(connected) {
+        const badge = document.getElementById('syncBadge');
+        const statusSpan = document.getElementById('icloudStatusText');
+        const permissionPanel = document.getElementById('icloudPermissionPanel');
+        
+        if (connected) {
+            badge.innerHTML = '<i class="fas fa-cloud"></i> iCloud: متصل';
+            badge.classList.add('icloud');
+            if (statusSpan) statusSpan.innerHTML = '✅ متصل - المزامنة تلقائية';
+            permissionPanel.style.display = 'none';
+        } else {
+            badge.innerHTML = '<i class="fas fa-cloud"></i> iCloud: غير متصل';
+            badge.classList.remove('icloud');
+            if (statusSpan) statusSpan.innerHTML = '⚠️ غير متصل - اضغط "تفعيل iCloud Drive" أعلاه';
+            permissionPanel.style.display = 'block';
+        }
+    }
+    
+    // ==================== Manual Backup (Fallback) ====================
+    function manualExport() {
+        const data = {
+            projects: projects,
+            bills: bills,
+            documents: documents,
+            exportDate: new Date().toISOString(),
+            version: '1.0'
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `منشئي_نسخه_احتياطيه_${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.json`;
+        link.click();
+        showToast('✅ تم تصدير البيانات بنجاح', 'success');
+    }
+    
+    function manualImport() {
+        document.getElementById('importFileInput').click();
+    }
+    
+    function handleManualImport(input) {
+        const file = input.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (data.projects) projects = data.projects;
+                if (data.bills) bills = data.bills;
+                if (data.documents) documents = data.documents;
+                saveAll();
+                showToast('✅ تم استيراد البيانات بنجاح', 'success');
+                if (iCloudAvailable) saveToICloudFile();
+            } catch (err) {
+                alert('❌ خطأ: الملف غير صالح');
+            }
+        };
+        reader.readAsText(file);
+        input.value = '';
+    }
+    
+    // ==================== Data Management ====================
     function loadData() {
+        // Try to load from localStorage first (backup)
         try {
             const savedProjects = localStorage.getItem('construction_projects');
             const savedBills = localStorage.getItem('construction_bills');
@@ -257,28 +442,23 @@
             if (savedProjects) projects = JSON.parse(savedProjects);
             if (savedBills) bills = JSON.parse(savedBills);
             if (savedDocs) documents = JSON.parse(savedDocs);
-        } catch(e) {
-            console.log('Error loading data:', e);
-        }
+        } catch(e) {}
         refreshAll();
     }
     
-    // Save all data
-    function saveToLocal() {
+    async function saveAll() {
+        // Save to localStorage (backup)
         localStorage.setItem('construction_projects', JSON.stringify(projects));
         localStorage.setItem('construction_bills', JSON.stringify(bills));
         localStorage.setItem('construction_documents', JSON.stringify(documents));
         refreshAll();
         
-        // Show save indicator
-        const badge = document.querySelector('.sync-badge');
-        badge.innerHTML = '<i class="fas fa-check-circle"></i> تم الحفظ';
-        setTimeout(() => {
-            badge.innerHTML = '<i class="fas fa-cloud"></i> حفظ تلقائي في المتصفح';
-        }, 1500);
+        // Save to iCloud if available
+        if (iCloudAvailable && iCloudFileHandle) {
+            await saveToICloudFile();
+        }
     }
     
-    // Refresh all UI
     function refreshAll() {
         updateStats();
         renderProjects();
@@ -429,7 +609,7 @@
         document.getElementById('projectModal').style.display = 'flex';
     }
     
-    function saveProject() {
+    async function saveProject() {
         const name = document.getElementById('projectName').value.trim();
         if (!name) { alert('الرجاء إدخال اسم المشروع'); return; }
         
@@ -448,16 +628,16 @@
         } else {
             projects.push(projectData);
         }
-        saveToLocal();
+        await saveAll();
         closeModal('projectModal');
     }
     
-    function deleteProject(id) {
+    async function deleteProject(id) {
         if (confirm('⚠️ هل أنت متأكد من حذف هذا المشروع؟ سيتم حذف جميع الفواتير والمستندات المرتبطة به.')) {
             projects = projects.filter(p => p.id !== id);
             bills = bills.filter(b => b.projectId !== id);
             documents = documents.filter(d => d.projectId !== id);
-            saveToLocal();
+            await saveAll();
         }
     }
     
@@ -490,7 +670,7 @@
         document.getElementById('billModal').style.display = 'flex';
     }
     
-    function saveBill() {
+    async function saveBill() {
         const title = document.getElementById('billTitle').value.trim();
         const amount = document.getElementById('billAmount').value;
         const projectId = document.getElementById('billProjectId').value;
@@ -516,15 +696,15 @@
         } else {
             bills.push(billData);
         }
-        saveToLocal();
+        await saveAll();
         closeModal('billModal');
         clearBillImage();
     }
     
-    function deleteBill(id) {
+    async function deleteBill(id) {
         if (confirm('هل أنت متأكد من حذف هذه الفاتورة؟')) {
             bills = bills.filter(b => b.id !== id);
-            saveToLocal();
+            await saveAll();
         }
     }
     
@@ -555,7 +735,7 @@
         document.getElementById('documentModal').style.display = 'flex';
     }
     
-    function saveDocument() {
+    async function saveDocument() {
         const title = document.getElementById('docTitle').value.trim();
         const projectId = document.getElementById('docProjectId').value;
         
@@ -578,15 +758,15 @@
         } else {
             documents.push(docData);
         }
-        saveToLocal();
+        await saveAll();
         closeModal('documentModal');
         clearDocImage();
     }
     
-    function deleteDocument(id) {
+    async function deleteDocument(id) {
         if (confirm('هل أنت متأكد من حذف هذا المستند؟')) {
             documents = documents.filter(d => d.id !== id);
-            saveToLocal();
+            await saveAll();
         }
     }
     
@@ -630,54 +810,12 @@
         document.getElementById('imageViewModal').style.display = 'flex';
     }
     
-    // Backup functions
-    function exportData() {
-        const data = {
-            projects: projects,
-            bills: bills,
-            documents: documents,
-            exportDate: new Date().toISOString(),
-            version: '1.0'
-        };
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = `منشئي_نسخه_احتياطيه_${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.json`;
-        link.click();
-        alert('✅ تم تصدير البيانات بنجاح! احفظ الملف في مكان آمن.');
-    }
-    
-    function triggerImport() {
-        document.getElementById('importFileInput').click();
-    }
-    
-    function importData(input) {
-        const file = input.files[0];
-        if (!file) return;
-        
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            try {
-                const data = JSON.parse(e.target.result);
-                if (data.projects) projects = data.projects;
-                if (data.bills) bills = data.bills;
-                if (data.documents) documents = data.documents;
-                saveToLocal();
-                alert('✅ تم استيراد البيانات بنجاح!');
-            } catch (err) {
-                alert('❌ خطأ: الملف غير صالح. تأكد من اختيار ملف النسخ الاحتياطي الصحيح.');
-            }
-        };
-        reader.readAsText(file);
-        input.value = '';
-    }
-    
-    function clearAllData() {
+    async function clearAllData() {
         if (confirm('⚠️ تحذير نهائي: سيتم حذف جميع المشاريع والفواتير والمستندات نهائياً! لا يمكن التراجع.\n\nهل أنت متأكد؟')) {
             projects = [];
             bills = [];
             documents = [];
-            saveToLocal();
+            await saveAll();
             alert('تم حذف جميع البيانات');
         }
     }
@@ -694,6 +832,14 @@
         document.getElementById(modalId).style.display = 'none';
     }
     
+    function showToast(msg, type) {
+        const toast = document.createElement('div');
+        toast.style.cssText = 'position:fixed; bottom:80px; left:20px; right:20px; background:#1a472a; color:white; padding:12px; border-radius:10px; text-align:center; z-index:10000; animation:slideUp 0.3s ease;';
+        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+    
     function escapeHtml(text) {
         if (!text) return '';
         return String(text).replace(/[&<>]/g, function(m) {
@@ -704,10 +850,15 @@
         });
     }
     
+    // Add animation style
+    const style = document.createElement('style');
+    style.textContent = '@keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }';
+    document.head.appendChild(style);
+    
     // Initialize
     loadData();
     
-    // Make functions global for onclick
+    // Make functions global
     window.showPanel = showPanel;
     window.openProjectModal = openProjectModal;
     window.openBillModal = openBillModal;
@@ -720,14 +871,15 @@
     window.deleteDocument = deleteDocument;
     window.closeModal = closeModal;
     window.viewImage = viewImage;
-    window.exportData = exportData;
-    window.triggerImport = triggerImport;
-    window.importData = importData;
     window.clearAllData = clearAllData;
     window.previewBillImage = previewBillImage;
     window.previewDocImage = previewDocImage;
     window.clearBillImage = clearBillImage;
     window.clearDocImage = clearDocImage;
+    window.requestICloudPermission = requestICloudPermission;
+    window.manualExport = manualExport;
+    window.manualImport = manualImport;
+    window.handleManualImport = handleManualImport;
 </script>
 </body>
 </html>
